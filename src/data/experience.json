@@ -1,0 +1,14 @@
+[
+  {
+    "period": "Ene – Mar 2026",
+    "role": "Practicante de Desarrollo de Software",
+    "company": "TECSUP",
+    "summary": "Desarrollo del sistema de control de inventarios de la institución, desde el backend hasta la interfaz.",
+    "highlights": [
+      "Reduje los tiempos de gestión del inventario al reemplazar el control manual por un sistema digital.",
+      "Protegí la información con roles y permisos: cada usuario ve y modifica solo lo que le corresponde.",
+      "Eliminé la elaboración manual de reportes: ahora se generan automáticamente en PDF y Excel."
+    ],
+    "tags": ["React", "Django", "PostgreSQL"]
+  }
+]

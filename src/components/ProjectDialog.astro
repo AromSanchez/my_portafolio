@@ -1,0 +1,24 @@
+---
+import { site, projects } from '../lib/content';
+import Icon from './Icon.astro';
+import ProjectDetail from './ProjectDetail.astro';
+---
+
+<!-- Contenedor del modal. Su contenido se rellena desde los <template> de abajo (ver scripts/project-dialog.ts). -->
+<div class="dialog" id="dialog" aria-hidden="true">
+  <div class="dialog__backdrop"></div>
+  <div class="dialog__box" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <button class="dialog__close" type="button" aria-label={site.ui.close}>
+      <Icon name="close" />
+    </button>
+    <div class="dialog__scroll" id="dialog-body"></div>
+  </div>
+</div>
+
+{
+  projects.map((project) => (
+    <template id={`project-detail-${project.id}`}>
+      <ProjectDetail project={project} />
+    </template>
+  ))
+}

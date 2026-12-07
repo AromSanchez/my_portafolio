@@ -1,0 +1,30 @@
+---
+import { site } from '../lib/content';
+import Icon from './Icon.astro';
+import type { Project } from '../types';
+
+interface Props {
+  project: Project;
+  /** Texto del aviso cuando el proyecto es privado (por defecto, el corto de la tarjeta). */
+  privateText?: string;
+}
+
+const { project, privateText = site.ui.privateProject } = Astro.props;
+const { links, private: isPrivate } = project;
+---
+
+{
+  isPrivate ? (
+    <div class="links links--private">
+      <Icon name="lock" />
+      {privateText}
+    </div>
+  ) : (
+    (links?.demo || links?.code) && (
+      <div class="links">
+        {links.demo && <a href={links.demo}>{site.ui.demo}</a>}
+        {links.code && <a href={links.code}>{site.ui.code}</a>}
+      </div>
+    )
+  )
+}

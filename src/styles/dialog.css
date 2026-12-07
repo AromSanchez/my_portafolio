@@ -1,0 +1,176 @@
+/* Ventana de detalle de proyecto (se anima desde la tarjeta; ver scripts/project-dialog.ts). */
+.dialog-open {
+  overflow: hidden;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+.dialog.is-mounted {
+  display: block;
+}
+
+.dialog__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 38%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.dialog.is-visible .dialog__backdrop {
+  opacity: 1;
+}
+
+.dialog__box {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(880px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 48px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.dialog__close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.dialog__close:hover {
+  background: var(--ink);
+  color: var(--on);
+  transform: rotate(90deg);
+}
+
+.dialog__scroll {
+  overflow: auto;
+  max-height: calc(100dvh - 50px);
+  padding: 36px 40px 40px;
+}
+
+/* ── Contenido ─────────────────────────────── */
+.project-detail__eyebrow {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 48px 10px 0;
+}
+.project-detail h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  letter-spacing: -0.03em;
+  margin: 0 48px 12px 0;
+}
+.project-detail__summary {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 28px;
+  max-width: 62ch;
+}
+.project-detail__heading {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 800;
+  margin: 26px 0 12px;
+}
+.project-detail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.project-detail__list li {
+  position: relative;
+  padding-left: 20px;
+}
+.project-detail__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.project-detail .links {
+  margin-top: 28px;
+}
+
+/* Esquema de arquitectura (cajitas conectadas por flechas). */
+.architecture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+.architecture__node {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 130px;
+}
+.architecture__node small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.architecture__node b {
+  font-size: 0.98rem;
+}
+.architecture__arrow {
+  align-self: center;
+  color: var(--muted);
+  font-weight: 800;
+}
+.architecture__note {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 12px 0 0;
+  max-width: 62ch;
+}
+
+@media (max-width: 600px) {
+  .dialog__scroll {
+    padding: 28px 22px 32px;
+  }
+  .architecture__arrow {
+    display: none;
+  }
+  .architecture__node {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,186 @@
+/* Efectos de página: linterna del cursor y animaciones ligadas al scroll. */
+
+/* ── Linterna: ilumina los puntos del fondo bajo el cursor ── */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s;
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--ink) 50%, transparent) 1.3px, transparent 1.5px),
+    linear-gradient(color-mix(in srgb, var(--glow) 70%, transparent), color-mix(in srgb, var(--glow) 70%, transparent));
+  background-size:
+    26px 26px,
+    100% 100%;
+  -webkit-mask-image: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  mask-image: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+}
+.spotlight.is-on {
+  opacity: 1;
+}
+@media (hover: none) {
+  .spotlight {
+    display: none;
+  }
+}
+
+/* ── Animaciones ligadas al scroll (Chrome, Edge, Safari 26+) ── */
+@supports (animation-timeline: scroll()) {
+  @keyframes header-shadow {
+    to {
+      box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.35);
+      border-bottom-color: var(--line);
+    }
+  }
+  @keyframes header-shrink {
+    to {
+      padding-block: 10px;
+    }
+  }
+  @keyframes brand-name-in {
+    to {
+      opacity: 1;
+      max-height: 1.5em;
+      translate: 0 0;
+    }
+  }
+  @keyframes brand-role-down {
+    to {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+  }
+  @keyframes hero-code-out {
+    to {
+      translate: 0 -8%;
+      scale: 0.94;
+      opacity: 0;
+    }
+  }
+  @keyframes hero-text-up {
+    to {
+      translate: 0 -40px;
+      opacity: 0.15;
+    }
+  }
+  @keyframes reveal-in-out {
+    entry 0% {
+      opacity: 0;
+      translate: 0 48px;
+      scale: 0.96;
+      filter: blur(6px);
+    }
+    cover 24% {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      filter: blur(0);
+    }
+    exit 30% {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      filter: blur(0);
+    }
+    exit 100% {
+      opacity: 0;
+      translate: 0 -32px;
+      scale: 0.97;
+      filter: blur(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      animation: header-shadow linear both;
+      animation-timeline: scroll();
+      animation-range: 0 150px;
+    }
+    .site-header__inner {
+      animation: header-shrink linear both;
+      animation-timeline: scroll();
+      animation-range: 0 150px;
+    }
+    .brand__name {
+      animation: brand-name-in linear both;
+      animation-timeline: scroll();
+      animation-range: 120px 260px;
+    }
+    .brand__role {
+      animation: brand-role-down linear both;
+      animation-timeline: scroll();
+      animation-range: 120px 260px;
+    }
+    .code-window {
+      animation: hero-code-out linear both;
+      animation-timeline: scroll();
+      animation-range: 80px 520px;
+    }
+    .hero__text {
+      animation: hero-text-up linear both;
+      animation-timeline: scroll();
+      animation-range: 80px 520px;
+    }
+    .reveal {
+      animation: reveal-in-out linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* ── Fallback con JS (scripts/scroll-fallback.ts) para navegadores sin scroll-driven animations ── */
+.js-reveal .reveal {
+  opacity: 0;
+  translate: 0 40px;
+  scale: 0.96;
+  filter: blur(6px);
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 1s;
+}
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: blur(0);
+}
+
+.js-fallback .site-header,
+.js-fallback .site-header__inner,
+.js-fallback .brand__name,
+.js-fallback .brand__role {
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s,
+    padding 0.3s,
+    font-size 0.3s,
+    opacity 0.3s,
+    max-height 0.3s,
+    translate 0.3s,
+    color 0.3s;
+}
+.js-fallback .site-header.is-scrolled {
+  box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.35);
+  border-bottom-color: var(--line);
+}
+.js-fallback .site-header.is-scrolled .site-header__inner {
+  padding: 10px 0;
+}
+.js-fallback .site-header.has-name .brand__name {
+  opacity: 1;
+  max-height: 1.5em;
+  translate: 0 0;
+}
+.js-fallback .site-header.has-name .brand__role {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}

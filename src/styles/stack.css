@@ -1,0 +1,57 @@
+.stack__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+/* Si queda un grupo suelto al final, ocupa todo el ancho. */
+.stack__grid .stack-group:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.stack-group {
+  padding: 22px;
+}
+.stack-group h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+.stack-group__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.tech {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  font-weight: 700;
+}
+.tech small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.tech__logo {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 700px) {
+  .stack__grid {
+    grid-template-columns: 1fr;
+  }
+}

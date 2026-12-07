@@ -1,0 +1,12 @@
+/* Punto de entrada de estilos. El orden importa: tokens → base → componentes → secciones → efectos. */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './header.css';
+@import './hero.css';
+@import './projects.css';
+@import './stack.css';
+@import './experience.css';
+@import './contact.css';
+@import './dialog.css';
+@import './effects.css';

@@ -1,0 +1,11 @@
+---
+interface Props {
+  title: string;
+  sub?: string;
+  tight?: boolean;
+}
+const { title, sub, tight = false } = Astro.props;
+---
+
+<h2 class="section__title reveal">{title}</h2>
+{sub && <p class:list={['section__sub', 'reveal', { 'section__sub--tight': tight }]}>{sub}</p>}

@@ -1,0 +1,161 @@
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ── Tarjeta ───────────────────────────────── */
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  cursor: pointer;
+}
+.project-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+.project-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+/* Etiquetas y enlaces siempre pegados abajo, alineados entre tarjetas. */
+.project-card .tags {
+  margin: auto 0 14px;
+  padding-top: 12px;
+}
+
+.project-card__thumb {
+  position: relative;
+  height: 120px;
+  border-radius: 10px;
+  margin: -6px -6px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.project-card__thumb::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 18px;
+  bottom: -20px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.project-card__thumb::after {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 34px;
+  width: 46%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  box-shadow:
+    0 18px 0 var(--line),
+    0 36px 0 var(--line);
+}
+
+/* ── Borde orbital al hacer hover ──────────── */
+@property --a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s;
+  /* La animación queda pausada (no cancelada) para que el borde se desvanezca donde está. */
+  animation: orbit 3.4s linear infinite paused;
+  background: conic-gradient(
+    from var(--a),
+    transparent 0deg,
+    color-mix(in srgb, var(--ink) 62%, transparent) 40deg,
+    transparent 95deg,
+    transparent 180deg,
+    color-mix(in srgb, var(--ink) 62%, transparent) 220deg,
+    transparent 275deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.project-card:hover::after,
+.project-card:has(:focus-visible)::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+@keyframes orbit {
+  to {
+    --a: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover::after,
+  .project-card:has(:focus-visible)::after {
+    animation: none;
+  }
+}
+
+/* ── Botón de expandir (flecha ↗) ──────────── */
+.project-card__open {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.project-card__open svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.project-card__open:hover,
+.project-card:hover .project-card__open {
+  background: var(--ink);
+  color: var(--on);
+  border-color: var(--ink);
+}
+.project-card__open:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 860px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+}

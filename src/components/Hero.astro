@@ -1,0 +1,29 @@
+---
+import { site } from '../lib/content';
+import CodeWindow from './CodeWindow.astro';
+
+const { hero, name, role } = site;
+---
+
+<div class="hero">
+  <div class="hero__text">
+    <h1 class="hero__name">{name}</h1>
+    <p class="hero__role">{role}</p>
+    <p class="hero__lead">{hero.lead}</p>
+    <div class="btn-row">
+      {
+        hero.buttons.map((b) => (
+          <a
+            class:list={['btn', { 'btn--primary': b.primary }]}
+            href={b.href}
+            target={b.external ? '_blank' : undefined}
+            rel={b.external ? 'noopener' : undefined}
+          >
+            {b.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  <CodeWindow {...hero.code} />
+</div>

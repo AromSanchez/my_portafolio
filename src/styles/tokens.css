@@ -1,0 +1,57 @@
+/*
+ * Variables de diseño. Para cambiar la paleta edita SOLO este archivo.
+ * El modo oscuro se define dos veces a propósito:
+ *   1) automático, según el sistema (si el usuario no eligió tema);
+ *   2) manual, cuando el botón del header fija data-theme="dark".
+ */
+:root {
+  --bg: #f4f4f5;
+  --surface: #ffffff;
+  --ink: #0a0a0b;
+  --muted: #6b7280;
+  --line: #e4e4e7;
+  --accent: #0a0a0b;
+  --accent2: #6b7280;
+  --on: #ffffff;
+  --glow: rgba(10, 10, 11, 0.06);
+  --code-string: #15803d;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0a0a0b;
+    --surface: #141416;
+    --ink: #f4f4f5;
+    --muted: #a1a1aa;
+    --line: #27272a;
+    --accent: #f4f4f5;
+    --accent2: #a1a1aa;
+    --on: #0a0a0b;
+    --glow: rgba(244, 244, 245, 0.07);
+    --code-string: #4ade80;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0a0a0b;
+  --surface: #141416;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --accent: #f4f4f5;
+  --accent2: #a1a1aa;
+  --on: #0a0a0b;
+  --glow: rgba(244, 244, 245, 0.07);
+  --code-string: #4ade80;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

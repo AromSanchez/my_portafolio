@@ -1,0 +1,31 @@
+---
+import { site } from '../lib/content';
+import Icon from './Icon.astro';
+
+const { sections, contact } = site;
+---
+
+<section class="section section--flush" id="contacto">
+  <div class="contact reveal">
+    <h2>{sections.contact.title}</h2>
+    <p>{sections.contact.text}</p>
+    <div class="btn-row btn-row--center">
+      <a class="btn btn--primary" href={`mailto:${contact.email}`}>
+        <Icon name="mail" />
+        {contact.email}
+      </a>
+      {
+        contact.buttons.map((b) => (
+          <a
+            class="btn"
+            href={b.href}
+            target={b.external ? '_blank' : undefined}
+            rel={b.external ? 'noopener' : undefined}
+          >
+            {b.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

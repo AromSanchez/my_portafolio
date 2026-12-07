@@ -1,0 +1,74 @@
+{
+  "lang": "es",
+  "meta": {
+    "title": "Arom Sánchez · Desarrollador Full Stack",
+    "description": "Portafolio de Arom Sánchez, desarrollador Full Stack especializado en .NET y Angular."
+  },
+  "name": "Arom Sánchez",
+  "fullName": "Arom Sánchez Gutierrez",
+  "role": "Desarrollador Full Stack",
+  "brandRole": "Full Stack Developer",
+  "nav": [
+    { "label": "Proyectos", "href": "#proyectos" },
+    { "label": "Stack", "href": "#stack" },
+    { "label": "Experiencia", "href": "#experiencia" },
+    { "label": "Contacto", "href": "#contacto" }
+  ],
+  "hero": {
+    "lead": "Especializado en .NET y Angular. Construyo aplicaciones web empresariales de punta a punta, desde APIs bien diseñadas hasta interfaces claras, con foco en arquitectura limpia y código mantenible.",
+    "buttons": [
+      { "label": "Contáctame", "href": "#contacto", "primary": true },
+      { "label": "Descargar CV", "href": "#" },
+      { "label": "GitHub", "href": "#" },
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/aromsanchez", "external": true }
+    ],
+    "code": {
+      "file": "perfil.ts",
+      "variable": "dev",
+      "fields": [
+        { "key": "nombre", "value": "Arom Sánchez" },
+        { "key": "rol", "value": "Full Stack Developer" },
+        { "key": "backend", "value": [".NET", "C#"] },
+        { "key": "frontend", "value": ["Angular", "TypeScript"] },
+        { "key": "enfoque", "value": "código mantenible" }
+      ],
+      "comment": "// Abierto a nuevos proyectos"
+    }
+  },
+  "sections": {
+    "projects": {
+      "title": "Proyectos",
+      "sub": "Sistemas que he diseñado y construido de punta a punta."
+    },
+    "stack": {
+      "title": "Stack",
+      "sub": "Lo que uso a diario y puedo explicar a fondo."
+    },
+    "experience": {
+      "title": "Experiencia",
+      "sub": "Mi experiencia profesional."
+    },
+    "contact": {
+      "title": "Contacto",
+      "text": "¿Tienes un proyecto en mente o buscas sumar un Desarrollador Full Stack a tu equipo? Escríbeme y coordinamos."
+    }
+  },
+  "contact": {
+    "email": "arom.sanchez@tecsup.edu.pe",
+    "buttons": [
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/aromsanchez", "external": true },
+      { "label": "GitHub", "href": "#" }
+    ]
+  },
+  "ui": {
+    "projectDetails": "Ver detalles del proyecto",
+    "close": "Cerrar",
+    "impact": "Impacto",
+    "architecture": "Arquitectura",
+    "technologies": "Tecnologías",
+    "demo": "Demo",
+    "code": "Código",
+    "privateProject": "Proyecto privado",
+    "toggleTheme": "Cambiar entre modo claro y oscuro"
+  }
+}

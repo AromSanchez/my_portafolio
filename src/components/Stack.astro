@@ -1,0 +1,30 @@
+---
+import { site, stack } from '../lib/content';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section" id="stack">
+  <SectionHeading {...site.sections.stack} />
+  <div class="stack__grid">
+    {
+      stack.map((group) => (
+        <div class="stack-group panel reveal">
+          <h3>{group.group}</h3>
+          <div class="stack-group__list">
+            {group.items.map((item) => (
+              <div class="tech">
+                <span class="tech__logo" style={`background:${item.color};${item.textColor ? `color:${item.textColor}` : ''}`}>
+                  {item.abbr}
+                </span>
+                <div>
+                  {item.name}
+                  <small>{item.sub}</small>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

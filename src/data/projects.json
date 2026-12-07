@@ -1,0 +1,81 @@
+[
+  {
+    "id": "restaurante-shadam",
+    "title": "Gestión para restaurante",
+    "summary": "Sistema que digitaliza ventas, menú, mesas y consumos, con un módulo de pensionistas con códigos QR e historial de saldos.",
+    "tags": ["Next.js", "NestJS", "PostgreSQL"],
+    "links": { "demo": "#", "code": "#" },
+    "detail": {
+      "eyebrow": "Proyecto académico · Desarrollo de Aplicaciones Web Avanzado · 2026-1",
+      "title": "Sistema de Gestión para Restaurante Shadam",
+      "summary": "Sistema web desarrollado para un negocio local, orientado a digitalizar la gestión de ventas, menú, atención de mesas y control de consumos.",
+      "impact": [
+        "Un negocio local pasó a gestionar ventas, menú, mesas y consumos desde un solo sistema.",
+        "Frontend y backend desacoplados (Next.js y NestJS), para escalar y mantener cada parte por separado, con datos íntegros y consistentes en PostgreSQL.",
+        "Los pensionistas consultan su historial de consumos con código QR, lo que agiliza el control de saldos."
+      ],
+      "architecture": {
+        "nodes": [
+          { "label": "Interfaz", "name": "Next.js" },
+          { "label": "API", "name": "NestJS" },
+          { "label": "Base de datos", "name": "PostgreSQL" }
+        ],
+        "note": "Frontend y backend desacoplados: se comunican por API, así cada parte puede evolucionar y desplegarse por separado."
+      },
+      "tags": ["Next.js", "NestJS", "PostgreSQL", "TypeScript"]
+    }
+  },
+  {
+    "id": "barbershop",
+    "title": "E-commerce BarberShop",
+    "summary": "Tienda online con inicio de sesión con Google, carrito, pasarela de pagos y panel para administrar productos, usuarios y pedidos.",
+    "tags": ["Laravel", "React", "MySQL"],
+    "links": { "demo": "#", "code": "#" },
+    "detail": {
+      "eyebrow": "Proyecto académico · Desarrollo de Aplicaciones en Internet · 2025-1",
+      "title": "Ecommerce BarberShop",
+      "summary": "Aplicación web de e-commerce para la venta de productos de barbería, con gestión de productos, pedidos y soporte al cliente.",
+      "impact": [
+        "El cliente completa todo el flujo de compra en línea: registro o acceso con Google, carrito y pago.",
+        "Los pedidos se gestionan de forma centralizada, con soporte al cliente dentro de la misma plataforma.",
+        "El negocio administra productos, usuarios y pedidos desde un solo panel."
+      ],
+      "architecture": {
+        "nodes": [
+          { "label": "Interfaz", "name": "React" },
+          { "label": "Backend", "name": "Laravel" },
+          { "label": "Datos", "name": "MySQL" }
+        ],
+        "note": "Integraciones: Google OAuth 2.0 para el acceso y pasarela de pagos para el cobro."
+      },
+      "tags": ["Laravel", "MySQL", "React"]
+    }
+  },
+  {
+    "id": "inventario-tecsup",
+    "title": "Control de inventarios",
+    "summary": "Digitalización del inventario de TECSUP con roles, permisos y reportes automáticos en PDF y Excel, reduciendo tiempos de gestión.",
+    "tags": ["React", "Django", "PostgreSQL"],
+    "private": true,
+    "privateNote": "Proyecto privado: el código y la demo no son públicos",
+    "detail": {
+      "eyebrow": "Prácticas profesionales · TECSUP · Ene – Mar 2026",
+      "title": "Control de inventarios",
+      "summary": "Digitalización y automatización del control de inventarios de la institución, optimizando el flujo operativo y reduciendo los tiempos de gestión.",
+      "impact": [
+        "Reduje los tiempos de gestión del inventario al reemplazar el control manual por un sistema digital.",
+        "Protegí la información con roles y permisos: cada usuario accede solo a lo que le corresponde.",
+        "Eliminé la elaboración manual de reportes: se generan automáticamente en PDF y Excel."
+      ],
+      "architecture": {
+        "nodes": [
+          { "label": "Interfaz", "name": "React.js" },
+          { "label": "Backend", "name": "Django" },
+          { "label": "Datos", "name": "PostgreSQL" }
+        ],
+        "note": "El backend concentra la autenticación, los roles y permisos, y la generación de reportes en PDF y Excel."
+      },
+      "tags": ["React.js", "Django", "PostgreSQL"]
+    }
+  }
+]

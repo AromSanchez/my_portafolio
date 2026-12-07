@@ -1,0 +1,30 @@
+---
+import type { CodeField } from '../types';
+
+interface Props {
+  file: string;
+  variable: string;
+  fields: CodeField[];
+  comment: string;
+}
+
+const { file, variable, fields, comment } = Astro.props;
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const str = (s: string) => `<span class="tok-string">"${esc(s)}"</span>`;
+const value = (v: string | string[]) => (Array.isArray(v) ? `[${v.map(str).join(', ')}]` : str(v));
+
+// Genera el "código" a partir del JSON (site.json → hero.code).
+const code = [
+  `<span class="tok-keyword">const</span> ${esc(variable)} = {`,
+  ...fields.map((f) => `  ${esc(f.key)}: ${value(f.value)},`),
+  '};',
+  '',
+  `<span class="tok-comment">${esc(comment)}</span>`,
+].join('\n');
+---
+
+<div class="code-window" aria-hidden="true">
+  <div class="code-window__bar"><i></i><i></i><i></i><span>{file}</span></div>
+  <pre><code set:html={code} /></pre>
+</div>

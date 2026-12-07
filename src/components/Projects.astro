@@ -1,0 +1,12 @@
+---
+import { site, projects } from '../lib/content';
+import SectionHeading from './SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+---
+
+<section class="section" id="proyectos">
+  <SectionHeading {...site.sections.projects} />
+  <div class="projects__grid">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>

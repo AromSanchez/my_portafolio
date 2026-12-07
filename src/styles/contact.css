@@ -1,0 +1,49 @@
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 32px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  text-align: center;
+}
+/* Círculos decorativos de las esquinas. */
+.contact::before,
+.contact::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.contact::before {
+  width: 320px;
+  height: 320px;
+  right: -90px;
+  top: -130px;
+}
+.contact::after {
+  width: 200px;
+  height: 200px;
+  left: -60px;
+  bottom: -90px;
+}
+.contact h2 {
+  position: relative;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  color: var(--ink);
+}
+.contact p {
+  position: relative;
+  margin: 0 auto 28px;
+  max-width: 46ch;
+  color: var(--muted);
+}
+.contact .btn-row {
+  position: relative;
+}
+
+.site-footer {
+  padding: 28px 0 40px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}

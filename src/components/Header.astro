@@ -1,0 +1,24 @@
+---
+import { site } from '../lib/content';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header" id="site-header">
+  <div class="container">
+    <div class="site-header__inner">
+      <span class="brand">
+        <b class="brand__name">{site.name}</b>
+        <span class="brand__role">{site.brandRole}</span>
+      </span>
+      <div class="site-header__tools">
+        <nav class="site-nav" aria-label="Principal">
+          {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label={site.ui.toggleTheme}>
+          <Icon name="sun" class="theme-toggle__sun" />
+          <Icon name="moon" class="theme-toggle__moon" />
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

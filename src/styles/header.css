@@ -1,0 +1,148 @@
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  font-weight: 800;
+}
+
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.site-nav {
+  display: flex;
+  gap: 22px;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 15px;
+}
+.site-nav a {
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+/* Marca: arriba solo el rol; al hacer scroll aparece el nombre y el rol se achica (effects.css). */
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.brand__name {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  translate: 0 8px;
+}
+.brand__role {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand__name {
+    opacity: 1;
+    max-height: 1.5em;
+    translate: 0 0;
+  }
+  .brand__role {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+}
+
+/* ── Botón de tema ─────────────────────────── */
+.theme-toggle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+}
+.theme-toggle svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.35s;
+}
+.theme-toggle__moon {
+  transform: rotate(-90deg) scale(0.3);
+  opacity: 0;
+}
+.theme-toggle__sun {
+  transform: rotate(0) scale(1);
+  opacity: 1;
+}
+:root[data-theme='dark'] .theme-toggle__sun {
+  transform: rotate(90deg) scale(0.3);
+  opacity: 0;
+}
+:root[data-theme='dark'] .theme-toggle__moon {
+  transform: rotate(0) scale(1);
+  opacity: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle__sun {
+    transform: rotate(90deg) scale(0.3);
+    opacity: 0;
+  }
+  :root:not([data-theme]) .theme-toggle__moon {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Transición circular al cambiar de tema (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Fallback sin View Transitions. */
+.theme-fade,
+.theme-fade * {
+  transition:
+    background-color 0.45s,
+    color 0.45s,
+    border-color 0.45s !important;
+}
+
+@media (max-width: 860px) {
+  .site-nav {
+    display: none;
+  }
+}

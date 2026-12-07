@@ -1,0 +1,45 @@
+---
+import { site } from '../lib/content';
+import Tags from './Tags.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import type { Project } from '../types';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { detail } = project;
+const { nodes, note } = detail.architecture;
+---
+
+<div class="project-detail">
+  <p class="project-detail__eyebrow">{detail.eyebrow}</p>
+  <h2 id="dialog-title">{detail.title}</h2>
+  <p class="project-detail__summary">{detail.summary}</p>
+
+  <div class="project-detail__heading">{site.ui.impact}</div>
+  <ul class="project-detail__list">
+    {detail.impact.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <div class="project-detail__heading">{site.ui.architecture}</div>
+  <div class="architecture">
+    {
+      nodes.map((node, i) => (
+        <>
+          {i > 0 && <span class="architecture__arrow">→</span>}
+          <div class="architecture__node">
+            <small>{node.label}</small>
+            <b>{node.name}</b>
+          </div>
+        </>
+      ))
+    }
+  </div>
+  {note && <p class="architecture__note">{note}</p>}
+
+  <div class="project-detail__heading">{site.ui.technologies}</div>
+  <Tags items={detail.tags} />
+
+  <ProjectLinks project={project} privateText={project.privateNote} />
+</div>

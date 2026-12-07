@@ -1,0 +1,26 @@
+---
+import { site, experience } from '../lib/content';
+import SectionHeading from './SectionHeading.astro';
+import Tags from './Tags.astro';
+---
+
+<section class="section" id="experiencia">
+  <SectionHeading {...site.sections.experience} tight />
+  {
+    experience.map((item) => (
+      <div class="experience-item reveal">
+        <time>{item.period}</time>
+        <div>
+          <b>
+            {item.role} · {item.company}
+          </b>
+          <span class="experience-item__summary">{item.summary}</span>
+          <ul class="experience-item__list">
+            {item.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <Tags items={item.tags} />
+        </div>
+      </div>
+    ))
+  }
+</section>
