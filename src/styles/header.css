@@ -49,6 +49,8 @@
   max-height: 0;
   overflow: hidden;
   translate: 0 8px;
+  scale: 0.96;
+  filter: blur(2px);
 }
 .brand__role {
   font-size: 1.3rem;
@@ -62,6 +64,8 @@
     opacity: 1;
     max-height: 1.5em;
     translate: 0 0;
+    scale: 1;
+    filter: none;
   }
   .brand__role {
     font-size: 0.85rem;

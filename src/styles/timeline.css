@@ -1,0 +1,138 @@
+/* Trayectoria: línea de tiempo vertical por etapas/semestres. */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 30px 34px;
+}
+.timeline:not(.timeline--has-more) > .timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Punto de la etapa. */
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 5px var(--line);
+}
+/* Línea que une las etapas. */
+.timeline__item::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 15px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.timeline__item:last-child::after {
+  display: none;
+}
+/* Si hay más etapas ocultas, la línea continúa hacia el botón "Ver más". */
+.timeline--has-more > .timeline__item:last-child::after {
+  display: block;
+}
+
+.timeline__period {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+
+.timeline__title {
+  font-size: 1.1rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 2px;
+}
+.timeline__org {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.timeline__summary {
+  margin: 0 0 12px;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* Botón "Ver más / Ver menos" (details/summary, funciona sin JS). */
+.timeline__more {
+  margin: 2px 0 0;
+}
+.timeline__toggle {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.timeline__toggle::-webkit-details-marker {
+  display: none;
+}
+.timeline__toggle::marker {
+  content: '';
+}
+.timeline__toggle::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: transform 0.3s;
+}
+.timeline__more[open] .timeline__toggle::after {
+  transform: rotate(-135deg) translate(-1px, -1px);
+}
+.timeline__toggle-close {
+  display: none;
+}
+.timeline__more[open] .timeline__toggle-open {
+  display: none;
+}
+.timeline__more[open] .timeline__toggle-close {
+  display: inline;
+}
+
+.timeline--more {
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .timeline__item {
+    padding-left: 28px;
+  }
+  .timeline__item::before {
+    left: 0;
+  }
+  .timeline__item::after {
+    left: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__toggle::after {
+    transition: none;
+  }
+}

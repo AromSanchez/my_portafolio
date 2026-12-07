@@ -1,0 +1,17 @@
+---
+import Tags from './Tags.astro';
+import type { TrajectoryItem } from '../types';
+
+interface Props {
+  item: TrajectoryItem;
+}
+const { item } = Astro.props;
+---
+
+<li class="timeline__item">
+  <span class="timeline__period">{item.period}</span>
+  <h3 class="timeline__title">{item.title}</h3>
+  <p class="timeline__org">{item.org}</p>
+  <p class="timeline__summary">{item.summary}</p>
+  <Tags items={item.tags} />
+</li>

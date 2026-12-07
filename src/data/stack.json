@@ -2,39 +2,48 @@
   {
     "group": "Frontend",
     "items": [
-      { "name": "React", "abbr": "Re", "sub": "Interfaces", "color": "#149ECA" },
-      { "name": "Next.js", "abbr": "Nx", "sub": "Web y SSR", "color": "#111111" },
-      { "name": "Angular", "abbr": "Ng", "sub": "Aplicaciones web", "color": "#DD0031" }
+      { "name": "React", "sub": "Interfaces", "logo": "react" },
+      { "name": "Next.js", "sub": "Web y SSR", "logo": "nextjs" },
+      { "name": "Angular", "sub": "Aplicaciones web", "logo": "angular" }
     ]
   },
   {
     "group": "Backend",
     "items": [
-      { "name": ".NET", "abbr": ".N", "sub": "APIs y servicios", "color": "#512BD4" },
-      { "name": "NestJS", "abbr": "Ne", "sub": "APIs REST", "color": "#E0234E" }
+      { "name": ".NET", "sub": "APIs y servicios", "logo": "dotnet" },
+      { "name": "NestJS", "sub": "APIs REST", "logo": "nestjs" }
     ]
   },
   {
     "group": "Lenguajes",
     "items": [
-      { "name": "C#", "abbr": "C#", "sub": "Backend", "color": "#239120" },
-      { "name": "TypeScript", "abbr": "TS", "sub": "Lenguaje principal", "color": "#3178C6" },
-      { "name": "JavaScript", "abbr": "JS", "sub": "Web", "color": "#F7DF1E", "textColor": "#222222" }
+      { "name": "C#", "sub": "Backend", "logo": "csharp" },
+      { "name": "TypeScript", "sub": "Lenguaje principal", "logo": "typescript" },
+      { "name": "JavaScript", "sub": "Web", "logo": "javascript" }
     ]
   },
   {
     "group": "Bases de datos",
     "items": [
-      { "name": "PostgreSQL", "abbr": "Pg", "sub": "Datos relacionales", "color": "#336791" },
-      { "name": "MySQL", "abbr": "My", "sub": "Datos relacionales", "color": "#00758F" },
-      { "name": "SQL Server", "abbr": "SQ", "sub": "Datos relacionales", "color": "#CC2927" }
+      { "name": "PostgreSQL", "sub": "Datos relacionales", "logo": "postgresql" },
+      { "name": "MySQL", "sub": "Datos relacionales", "logo": "mysql" },
+      { "name": "SQL Server", "sub": "Datos relacionales", "logo": "database" }
     ]
   },
   {
     "group": "DevOps y nube",
     "items": [
-      { "name": "Docker", "abbr": "Dk", "sub": "Contenedores", "color": "#2496ED" },
-      { "name": "Azure", "abbr": "Az", "sub": "Nube", "color": "#0078D4" }
+      { "name": "Docker", "sub": "Contenedores", "logo": "docker" },
+      { "name": "Azure", "sub": "Nube", "logo": "cloud" }
+    ]
+  },
+  {
+    "group": "Metodologías",
+    "items": [
+      { "name": "Scrum", "sub": "Sprints e iteraciones", "logo": "cycle" },
+      { "name": "Kanban", "sub": "Flujo continuo", "logo": "board" },
+      { "name": "TDD", "sub": "Pruebas primero", "logo": "check" },
+      { "name": "CI/CD", "sub": "Integración y despliegue", "logo": "infinity" }
     ]
   }
 ]

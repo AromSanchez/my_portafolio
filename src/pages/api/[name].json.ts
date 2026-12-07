@@ -3,7 +3,7 @@ import { collections, type CollectionName } from '../../lib/content';
 
 /**
  * API local de solo lectura generada en el build:
- *   /api/site.json · /api/projects.json · /api/stack.json · /api/experience.json
+ *   /api/site.json · /api/projects.json · /api/stack.json · /api/trajectory.json · /api/experience.json · /api/education.json
  * Útil para consumir el contenido desde otra app o para depurar.
  */
 export const getStaticPaths = (() =>

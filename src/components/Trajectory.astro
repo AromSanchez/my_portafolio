@@ -1,0 +1,31 @@
+---
+import { site, trajectory } from '../lib/content';
+import SectionHeading from './SectionHeading.astro';
+import TimelineItem from './TimelineItem.astro';
+
+const INITIAL = 3;
+const visible = trajectory.slice(0, INITIAL);
+const rest = trajectory.slice(INITIAL);
+---
+
+<section class="section" id="trayectoria">
+  <SectionHeading {...site.sections.trajectory} tight />
+  <ol class:list={['timeline', { 'timeline--has-more': rest.length > 0 }]}>
+    {visible.map((item) => <TimelineItem item={item} />)}
+  </ol>
+  {
+    rest.length > 0 && (
+      <details class="timeline__more">
+        <summary class="btn timeline__toggle">
+          <span class="timeline__toggle-open">{site.ui.showMore}</span>
+          <span class="timeline__toggle-close">{site.ui.showLess}</span>
+        </summary>
+        <ol class="timeline timeline--more">
+          {rest.map((item) => (
+            <TimelineItem item={item} />
+          ))}
+        </ol>
+      </details>
+    )
+  }
+</section>

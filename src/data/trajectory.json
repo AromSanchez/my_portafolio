@@ -1,0 +1,30 @@
+[
+  {
+    "period": "2026-2",
+    "title": "TurnoYa · Piloto real y Gestión TI",
+    "org": "TECSUP · Emprendimiento y Gestión de Servicios de TI",
+    "summary": "Desarrollo full-stack de TurnoYa, una plataforma de gestión de citas para clínicas veterinarias, con React en el frontend y Node.js en el backend. Validé el modelo de negocio con 15 entrevistas a usuarios y lo llevé a un piloto real en Mr. Sabueso Veterinaria & Spa, aplicando ITIL v3 y PMBOK para la gestión del servicio y del proyecto.",
+    "tags": ["React", "Node.js", "ITIL v3", "PMBOK"]
+  },
+  {
+    "period": "2025-2",
+    "title": "Conectaya · Marketplace de servicios en tiempo real",
+    "org": "TECSUP · Proyecto Integrador",
+    "summary": "Construí Conectaya, un SaaS tipo marketplace que conecta clientes con proveedores de servicios. Desarrollé la interfaz en React y el backend en Django con mensajería en tiempo real, para que ambas partes conversen y cierren el trato dentro de la misma plataforma.",
+    "tags": ["React", "Django", "Django Channels", "WebSockets"]
+  },
+  {
+    "period": "2025-1",
+    "title": "E-commerce BarberShop · Desarrollo Web Full-Stack",
+    "org": "TECSUP · Desarrollo de Aplicaciones en Internet",
+    "summary": "Implementé una tienda online con Laravel y React, autenticación con Google OAuth 2.0, facturación automática en PDF y atención por WhatsApp, cubriendo el flujo completo de compra y la administración de productos y pedidos.",
+    "tags": ["Laravel", "React", "MySQL", "OAuth 2.0"]
+  },
+  {
+    "period": "2024",
+    "title": "Fundamentos y primeros proyectos",
+    "org": "TECSUP · Formación en Desarrollo de Software",
+    "summary": "Cimenté las bases de programación, estructuras de datos y desarrollo web, y empecé a construir mis primeros proyectos, asentando la base técnica sobre la que se apoyan las etapas posteriores.",
+    "tags": ["JavaScript", "HTML", "CSS", "Git"]
+  }
+]

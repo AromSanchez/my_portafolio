@@ -1,0 +1,21 @@
+[
+  {
+    "period": "2024 – 2026",
+    "title": "Diseño y Desarrollo de Software",
+    "institution": "TECSUP",
+    "location": "Trujillo, Perú",
+    "status": "Egresado",
+    "summary": "Formación práctica en desarrollo web y móvil, bases de datos, arquitectura de software y gestión ágil de proyectos.",
+    "tags": ["Desarrollo Web", "Apps Móviles", "Bases de Datos", "Arquitectura", "Scrum"],
+    "icon": "cap"
+  },
+  {
+    "period": "2025 – 2026",
+    "title": "Inglés Intermedio (B1)",
+    "institution": "Conversa · TECSUP",
+    "location": "Trujillo, Perú",
+    "summary": "Comprensión de documentación técnica y comunicación profesional en entornos de desarrollo.",
+    "tags": ["Inglés B1", "Comunicación técnica"],
+    "icon": "globe"
+  }
+]

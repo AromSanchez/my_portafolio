@@ -22,8 +22,10 @@ npm run check      # valida tipos de .astro y .ts
 | --- | --- |
 | `src/data/site.json` | Nombre, rol, título/descripción SEO, menú, texto del inicio, botones, ventana de código `perfil.ts`, títulos de secciones, contacto y textos de interfaz |
 | `src/data/projects.json` | Proyectos: tarjeta, ventana de detalle (impacto, arquitectura, tecnologías) y enlaces |
-| `src/data/stack.json` | Grupos de tecnologías, con su abreviatura y color |
+| `src/data/stack.json` | Grupos de tecnologías y metodologías |
+| `src/data/trajectory.json` | Trayectoria: etapas por semestre (título, institución, resumen y tecnologías) |
 | `src/data/experience.json` | Experiencia laboral |
+| `src/data/education.json` | Formación académica y de idiomas |
 
 Guarda el JSON y la página se actualiza sola en `npm run dev`.
 
@@ -63,11 +65,19 @@ Copia un bloque de `projects.json` y cámbialo. Cada proyecto necesita un `id` �
 
 ### Agregar tecnologías al Stack
 
-En `stack.json`, dentro de un grupo, agrega `{ "name": "Azure", "abbr": "Az", "sub": "Nube", "color": "#0078D4" }`. Para un logo claro (texto oscuro) añade `"textColor": "#222222"`. También puedes crear grupos nuevos.
+En `stack.json`, dentro de un grupo, agrega `{ "name": "Azure", "sub": "Nube", "logo": "cloud" }`. El campo `logo` apunta a una clave de `src/components/TechLogo.astro` (por ejemplo `react`, `docker`, `database`, `cloud`, `cycle`). Si la tecnología no tiene logo, usa un icono genérico (`database`, `cloud`, `cycle`, `board`, `check`, `infinity`). También puedes crear grupos nuevos.
+
+### Agregar una etapa a la trayectoria
+
+En `trajectory.json`, agrega un objeto con `period`, `title`, `org`, `summary` y `tags`. Las etapas se muestran de la más reciente a la más antigua; solo las primeras se ven al inicio y el resto queda detrás del botón **Ver más**.
 
 ### Agregar experiencia
 
 En `experience.json`, agrega otro objeto con `period`, `role`, `company`, `summary`, `highlights` (lista) y `tags`.
+
+### Agregar formación
+
+En `education.json`, agrega un objeto con `period`, `title`, `institution`, `summary`, `tags` e `icon` (`cap` para estudios o `globe` para idiomas). `location` y `status` (por ejemplo, "Egresado") son opcionales.
 
 ## Pendientes antes de publicar
 

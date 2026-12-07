@@ -1,6 +1,7 @@
 ---
 import { site, stack } from '../lib/content';
 import SectionHeading from './SectionHeading.astro';
+import TechLogo from './TechLogo.astro';
 ---
 
 <section class="section" id="stack">
@@ -13,13 +14,13 @@ import SectionHeading from './SectionHeading.astro';
           <div class="stack-group__list">
             {group.items.map((item) => (
               <div class="tech">
-                <span class="tech__logo" style={`background:${item.color};${item.textColor ? `color:${item.textColor}` : ''}`}>
-                  {item.abbr}
+                <span class="tech__icon" aria-hidden="true">
+                  <TechLogo name={item.logo} />
                 </span>
-                <div>
-                  {item.name}
+                <span class="tech__body">
+                  <span class="tech__name">{item.name}</span>
                   <small>{item.sub}</small>
-                </div>
+                </span>
               </div>
             ))}
           </div>

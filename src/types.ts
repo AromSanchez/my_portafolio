@@ -41,7 +41,9 @@ export interface Site {
   sections: {
     projects: SectionCopy;
     stack: SectionCopy;
+    trajectory: SectionCopy;
     experience: SectionCopy;
+    education: SectionCopy;
     contact: SectionCopy;
   };
   contact: { email: string; buttons: ButtonLink[] };
@@ -55,6 +57,8 @@ export interface Site {
     code: string;
     privateProject: string;
     toggleTheme: string;
+    showMore: string;
+    showLess: string;
   };
 }
 
@@ -88,17 +92,25 @@ export interface Project {
 
 export interface StackItem {
   name: string;
-  abbr: string;
+  /** Descripción breve de para qué se usa. */
   sub: string;
-  /** Color del cuadrito del logo. */
-  color: string;
-  /** Color del texto del logo (por defecto blanco). */
-  textColor?: string;
+  /** Clave del logo en TechLogo.astro (p. ej. "react", "database", "cycle"). */
+  logo: string;
 }
 
 export interface StackGroup {
   group: string;
   items: StackItem[];
+}
+
+export interface TrajectoryItem {
+  /** Periodo académico o año (por ejemplo, "2026-2"). */
+  period: string;
+  title: string;
+  /** Institución, curso o contexto. */
+  org: string;
+  summary: string;
+  tags: string[];
 }
 
 export interface ExperienceItem {
@@ -108,4 +120,16 @@ export interface ExperienceItem {
   summary: string;
   highlights: string[];
   tags: string[];
+}
+
+export interface EducationItem {
+  period: string;
+  title: string;
+  institution: string;
+  location?: string;
+  /** Distintivo opcional, por ejemplo "Egresado". */
+  status?: string;
+  summary: string;
+  tags: string[];
+  icon: 'cap' | 'globe';
 }

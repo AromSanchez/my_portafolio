@@ -12,6 +12,8 @@
     { "label": "Proyectos", "href": "#proyectos" },
     { "label": "Stack", "href": "#stack" },
     { "label": "Experiencia", "href": "#experiencia" },
+    { "label": "Trayectoria", "href": "#trayectoria" },
+    { "label": "Formación", "href": "#formacion" },
     { "label": "Contacto", "href": "#contacto" }
   ],
   "hero": {
@@ -44,9 +46,17 @@
       "title": "Stack",
       "sub": "Lo que uso a diario y puedo explicar a fondo."
     },
+    "trajectory": {
+      "title": "Mi trayectoria",
+      "sub": "Un recorrido por los proyectos y etapas que marcaron mi formación como desarrollador."
+    },
     "experience": {
       "title": "Experiencia",
       "sub": "Mi experiencia profesional."
+    },
+    "education": {
+      "title": "Formación",
+      "sub": "Formación académica y de idiomas que respalda mi perfil técnico."
     },
     "contact": {
       "title": "Contacto",
@@ -69,6 +79,8 @@
     "demo": "Demo",
     "code": "Código",
     "privateProject": "Proyecto privado",
-    "toggleTheme": "Cambiar entre modo claro y oscuro"
+    "toggleTheme": "Cambiar entre modo claro y oscuro",
+    "showMore": "Ver más",
+    "showLess": "Ver menos"
   }
 }

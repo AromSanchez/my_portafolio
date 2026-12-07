@@ -13,7 +13,7 @@ export function initScrollFallback(): void {
   if (header) {
     const update = () => {
       header.classList.toggle('is-scrolled', scrollY > 20);
-      header.classList.toggle('has-name', scrollY > 200);
+      header.classList.toggle('has-name', scrollY > 80);
     };
     addEventListener('scroll', update, { passive: true });
     update();
