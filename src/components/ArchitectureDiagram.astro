@@ -1,0 +1,37 @@
+---
+import type { DiagramGroup } from '../types';
+
+interface Props {
+  groups: DiagramGroup[];
+  note?: string;
+}
+
+const { groups, note } = Astro.props;
+---
+
+<div class="diagram">
+  {
+    groups.map((group, index) => (
+      <>
+        {index > 0 && (
+          <div class="diagram__connector" aria-hidden="true">
+            <span class="diagram__line" />
+            <span class="diagram__arrow">↓</span>
+          </div>
+        )}
+        <div class="diagram__layer">
+          <div class="diagram__label">{group.label}</div>
+          <div class="diagram__items">
+            {group.items.map((item) => (
+              <div class="diagram__item">
+                <b>{item.name}</b>
+                {item.sub && <small>{item.sub}</small>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </>
+    ))
+  }
+</div>
+{note && <p class="architecture__note">{note}</p>}

@@ -67,12 +67,47 @@ export interface ArchitectureNode {
   name: string;
 }
 
+/** Ítem de una capa del diagrama de arquitectura (versión ampliada). */
+export interface DiagramItem {
+  name: string;
+  sub?: string;
+}
+
+/** Capa del diagrama de arquitectura; se apilan de arriba hacia abajo. */
+export interface DiagramGroup {
+  label: string;
+  items: DiagramItem[];
+}
+
+export interface ProjectGalleryImage {
+  src: string;
+  alt: string;
+}
+
+/** Sección extra del detalle (p. ej. "Backend", "Seguridad"). */
+export interface ProjectSection {
+  heading: string;
+  items: string[];
+}
+
 export interface ProjectDetail {
   eyebrow: string;
   title: string;
   summary: string;
+  /** Rol desempeñado dentro de un proyecto colaborativo. */
+  role?: string;
   impact: string[];
-  architecture: { nodes: ArchitectureNode[]; note?: string };
+  architecture: {
+    /** Esquema lineal simple (Interfaz → API → Datos). */
+    nodes?: ArchitectureNode[];
+    /** Diagrama por capas, para arquitecturas más ricas. */
+    groups?: DiagramGroup[];
+    note?: string;
+  };
+  /** Capturas para el carrusel del detalle. */
+  gallery?: ProjectGalleryImage[];
+  /** Bloques adicionales de detalle. */
+  sections?: ProjectSection[];
   tags: string[];
 }
 
@@ -82,6 +117,9 @@ export interface Project {
   title: string;
   summary: string;
   tags: string[];
+  /** Imagen de portada de la tarjeta. Si falta, se muestra el marcador gráfico. */
+  cover?: string;
+  coverAlt?: string;
   /** Enlaces públicos. Omítelos si el proyecto es privado. */
   links?: { demo?: string; code?: string };
   /** Si es `true` se muestra el candado en lugar de Demo y Código. */

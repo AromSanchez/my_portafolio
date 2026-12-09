@@ -1,5 +1,107 @@
 [
   {
+    "id": "trabajaya",
+    "title": "TrabajaYa · Marketplace de técnicos",
+    "summary": "Plataforma que conecta hogares con técnicos verificados. Desarrollé el backend completo y el panel de administración: verificación, servicios, chat en tiempo real y monetización.",
+    "tags": ["Node.js", "Express", "PostgreSQL", "React"],
+    "cover": "/projects/trabajaya/cover.png",
+    "coverAlt": "Panel de administración de TrabajaYa",
+    "private": true,
+    "privateNote": "Producto en desarrollo: el código y la demo no son públicos",
+    "detail": {
+      "eyebrow": "Marketplace de servicios para el hogar · Proyecto colaborativo · 2026",
+      "title": "TrabajaYa · Plataforma de técnicos verificados",
+      "role": "Mi rol: backend completo (Node.js · Express · PostgreSQL · Prisma) y panel de administración (React + Vite + TypeScript)",
+      "summary": "TrabajaYa conecta a clientes que necesitan un servicio en el hogar con técnicos verificados. Un mismo backend atiende a tres clientes —app cliente, app técnico y panel admin— con verificación de identidad, solicitudes de servicio, chat en tiempo real, reputación y un modelo de monetización por plan o créditos.",
+      "gallery": [
+        { "src": "/projects/trabajaya/cover.png", "alt": "Panel de administración de TrabajaYa: vista general" },
+        { "src": "/projects/trabajaya/screenshot-01.png", "alt": "Panel de administración de TrabajaYa: vista 1" },
+        { "src": "/projects/trabajaya/screenshot-02.png", "alt": "Panel de administración de TrabajaYa: vista 2" },
+        { "src": "/projects/trabajaya/screenshot-03.png", "alt": "Panel de administración de TrabajaYa: vista 3" },
+        { "src": "/projects/trabajaya/screenshot-04.png", "alt": "Panel de administración de TrabajaYa: vista 4" },
+        { "src": "/projects/trabajaya/screenshot-05.png", "alt": "Panel de administración de TrabajaYa: vista 5" },
+        { "src": "/projects/trabajaya/screenshot-06.png", "alt": "Panel de administración de TrabajaYa: vista 6" },
+        { "src": "/projects/trabajaya/screenshot-07.png", "alt": "Panel de administración de TrabajaYa: vista 7" }
+      ],
+      "impact": [
+        "Un único backend modular sirve a tres aplicaciones (cliente, técnico y admin), con la lógica y las reglas de negocio centralizadas.",
+        "La verificación de técnicos se gestiona desde el panel admin (aprobar, observar, rechazar o suspender), y los documentos sensibles se guardan de forma privada con URL firmada temporal.",
+        "El flujo de servicio va de la solicitud al cierre con estados controlados, chat en tiempo real, historial y expiración automática, además de reseñas y reputación.",
+        "La monetización combina plan mensual con comisión y plan por créditos, validando el saldo antes de aceptar un servicio."
+      ],
+      "architecture": {
+        "groups": [
+          {
+            "label": "Clientes",
+            "items": [
+              { "name": "App Cliente", "sub": "Servicios del hogar" },
+              { "name": "App Técnico", "sub": "Solicitudes y perfil" },
+              { "name": "Panel Admin", "sub": "React + Vite + TS" }
+            ]
+          },
+          {
+            "label": "API y tiempo real",
+            "items": [
+              { "name": "API REST", "sub": "Node.js · Express · JWT" },
+              { "name": "Socket.IO", "sub": "Chat por servicio y usuario" }
+            ]
+          },
+          {
+            "label": "Dominio (módulos)",
+            "items": [
+              { "name": "Auth y usuarios", "sub": "3 roles · RBAC" },
+              { "name": "Técnicos y oficios", "sub": "Verificación" },
+              { "name": "Servicios y chat", "sub": "Estados e historial" },
+              { "name": "Reseñas y reportes", "sub": "Reputación y moderación" },
+              { "name": "Monetización", "sub": "Créditos y plan" },
+              { "name": "Métricas admin", "sub": "Dashboard" }
+            ]
+          },
+          {
+            "label": "Datos y servicios",
+            "items": [
+              { "name": "PostgreSQL", "sub": "Prisma 7 · migraciones" },
+              { "name": "Cloudinary", "sub": "Documentos privados" },
+              { "name": "Render", "sub": "Despliegue" }
+            ]
+          }
+        ],
+        "note": "Arquitectura modular por dominio: cada módulo separa routes → controller → service + schemas (Zod). La autorización y las reglas de negocio viven en el backend; el frontend solo refleja la interfaz."
+      },
+      "sections": [
+        {
+          "heading": "Backend (mi rol)",
+          "items": [
+            "API REST modular por dominio (auth, técnicos, oficios, servicios, chat, reseñas, reportes, favoritos, notificaciones, monetización y métricas) sobre Node.js + Express + PostgreSQL con Prisma 7.",
+            "Autenticación stateless con contraseñas hasheadas (bcrypt) y JWT con rol y expiración; autorización por endpoint con RBAC.",
+            "Chat en tiempo real con Socket.IO reutilizando la misma lógica de negocio y salas por servicio/usuario.",
+            "Validación estricta de entrada con Zod en body, query y params, y errores consistentes con ApiError + errorHandler, sin filtrar detalles internos.",
+            "Reglas de negocio en el servidor: máquina de estados del servicio, verificación solo admin, expiración de pendientes y validación de saldo antes de aceptar."
+          ]
+        },
+        {
+          "heading": "Panel admin (mi rol)",
+          "items": [
+            "Frontend interno en React + Vite + TypeScript con Tailwind v4 y React Router, organizado por capas (context, services, hooks, pages).",
+            "Sesión con JWT en cookies httpOnly y rutas protegidas; Axios con interceptores para enviar credenciales y cerrar sesión automáticamente ante un 401.",
+            "Módulos de gestión de técnicos y verificaciones, reportes y moderación, cancelaciones tardías, monetización y métricas del negocio.",
+            "Formularios con estados de carga y mensajes de error claros, priorizando una experiencia de administración segura y consistente."
+          ]
+        },
+        {
+          "heading": "Seguridad implementada",
+          "items": [
+            "JWT firmado con secreto en variables de entorno y hash de contraseñas con bcrypt.",
+            "Control de acceso por recurso: el dueño se toma del token, no de los parámetros; a los no participantes se les responde 404 para no revelar que el recurso existe.",
+            "Documentos de identidad y fotos de servicio subidos a Cloudinary como privados, entregados por URL firmada temporal, con límite de 5 MB y whitelist de MIME.",
+            "Secretos solo en .env (sin commit) y CORS habilitado únicamente para los tres clientes."
+          ]
+        }
+      ],
+      "tags": ["Node.js", "Express", "PostgreSQL", "Prisma", "Socket.IO", "JWT", "Zod", "Cloudinary", "React", "Vite", "TypeScript", "Tailwind CSS"]
+    }
+  },
+  {
     "id": "restaurante-shadam",
     "title": "Gestión para restaurante",
     "summary": "Sistema que digitaliza ventas, menú, mesas y consumos, con un módulo de pensionistas con códigos QR e historial de saldos.",

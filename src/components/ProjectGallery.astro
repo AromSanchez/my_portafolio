@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import type { ProjectGalleryImage } from '../types';
+
+interface Props {
+  gallery: ProjectGalleryImage[];
+}
+
+const { gallery } = Astro.props;
+const hasControls = gallery.length > 1;
+---
+
+<div class="carousel" data-carousel aria-roledescription="carrusel" aria-label="Capturas del proyecto">
+  <div class="carousel__viewport">
+    <div class="carousel__track" data-carousel-track>
+      {
+        gallery.map((image, i) => (
+          <figure
+            class="carousel__slide"
+            data-carousel-slide
+            aria-roledescription="diapositiva"
+            aria-label={`${i + 1} de ${gallery.length}`}
+          >
+            <button
+              class="carousel__zoom"
+              type="button"
+              data-carousel-zoom
+              data-index={i}
+              aria-label={`Ampliar captura ${i + 1}`}
+            >
+              <img src={image.src} alt={image.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+              <span class="carousel__zoom-badge" aria-hidden="true">
+                <Icon name="zoom-in" />
+                Ampliar
+              </span>
+            </button>
+          </figure>
+        ))
+      }
+    </div>
+
+    {
+      hasControls && (
+        <>
+          <button class="carousel__nav carousel__nav--prev" type="button" data-carousel-prev aria-label="Captura anterior">
+            <Icon name="chevron-left" />
+          </button>
+          <button class="carousel__nav carousel__nav--next" type="button" data-carousel-next aria-label="Captura siguiente">
+            <Icon name="chevron-right" />
+          </button>
+        </>
+      )
+    }
+  </div>
+
+  {
+    hasControls && (
+      <div class="carousel__dots" aria-label="Seleccionar captura">
+        {gallery.map((_, i) => (
+          <button
+            class="carousel__dot"
+            type="button"
+            data-carousel-dot
+            data-index={i}
+            aria-label={`Ir a la captura ${i + 1}`}
+            aria-current={i === 0 ? 'true' : 'false'}
+          />
+        ))}
+      </div>
+    )
+  }
+</div>

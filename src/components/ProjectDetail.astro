@@ -2,6 +2,8 @@
 import { site } from '../lib/content';
 import Tags from './Tags.astro';
 import ProjectLinks from './ProjectLinks.astro';
+import ProjectGallery from './ProjectGallery.astro';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
 import type { Project } from '../types';
 
 interface Props {
@@ -9,13 +11,18 @@ interface Props {
 }
 const { project } = Astro.props;
 const { detail } = project;
-const { nodes, note } = detail.architecture;
+const { nodes, groups, note } = detail.architecture;
+const hasLinearDiagram = nodes && nodes.length > 0;
+const hasGroupedDiagram = groups && groups.length > 0;
 ---
 
 <div class="project-detail">
   <p class="project-detail__eyebrow">{detail.eyebrow}</p>
   <h2 id="dialog-title">{detail.title}</h2>
+  {detail.role && <p class="project-detail__role">{detail.role}</p>}
   <p class="project-detail__summary">{detail.summary}</p>
+
+  {detail.gallery && detail.gallery.length > 0 && <ProjectGallery gallery={detail.gallery} />}
 
   <div class="project-detail__heading">{site.ui.impact}</div>
   <ul class="project-detail__list">
@@ -23,20 +30,37 @@ const { nodes, note } = detail.architecture;
   </ul>
 
   <div class="project-detail__heading">{site.ui.architecture}</div>
-  <div class="architecture">
-    {
-      nodes.map((node, i) => (
-        <>
-          {i > 0 && <span class="architecture__arrow">→</span>}
-          <div class="architecture__node">
-            <small>{node.label}</small>
-            <b>{node.name}</b>
-          </div>
-        </>
-      ))
-    }
-  </div>
-  {note && <p class="architecture__note">{note}</p>}
+  {
+    hasGroupedDiagram ? (
+      <ArchitectureDiagram groups={groups} note={note} />
+    ) : hasLinearDiagram ? (
+      <>
+        <div class="architecture">
+          {nodes.map((node, i) => (
+            <>
+              {i > 0 && <span class="architecture__arrow">→</span>}
+              <div class="architecture__node">
+                <small>{node.label}</small>
+                <b>{node.name}</b>
+              </div>
+            </>
+          ))}
+        </div>
+        {note && <p class="architecture__note">{note}</p>}
+      </>
+    ) : null
+  }
+
+  {
+    detail.sections?.map((section) => (
+      <>
+        <div class="project-detail__heading">{section.heading}</div>
+        <ul class="project-detail__list">
+          {section.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </>
+    ))
+  }
 
   <div class="project-detail__heading">{site.ui.technologies}</div>
   <Tags items={detail.tags} />

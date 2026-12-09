@@ -97,6 +97,16 @@
   margin: 0 0 28px;
   max-width: 62ch;
 }
+.project-detail__role {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--ink);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 62ch;
+}
 .project-detail__heading {
   font-size: 12px;
   letter-spacing: 0.09em;
@@ -161,6 +171,72 @@
   font-size: 0.95rem;
   margin: 12px 0 0;
   max-width: 62ch;
+}
+
+/* Diagrama por capas (arquitecturas con más de una fila de componentes). */
+.diagram {
+  display: flex;
+  flex-direction: column;
+}
+.diagram__layer {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+.diagram__label {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.diagram__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.diagram__item {
+  flex: 1 1 150px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--surface);
+}
+.diagram__item b {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.diagram__item small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.diagram__connector {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.diagram__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.diagram__arrow {
+  position: relative;
+  padding: 0 4px;
+  background: var(--surface);
+  line-height: 1;
 }
 
 @media (max-width: 600px) {

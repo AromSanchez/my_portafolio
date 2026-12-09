@@ -7,6 +7,8 @@
  * (components/ProjectDialog.astro) a partir de src/data/projects.json.
  */
 
+import { setupProjectCarousel } from './project-carousel';
+
 const SHADOW = '0 30px 80px rgba(0,0,0,.28)';
 const NO_SHADOW = '0 0 0 rgba(0,0,0,0)';
 
@@ -37,6 +39,7 @@ export function initProjectDialog(): void {
   let current: HTMLElement | null = null;
   let busy = false;
   let openedWithKeyboard = false;
+  let stopCarousel: (() => void) | null = null;
 
   function open(card: HTMLElement, viaKeyboard: boolean) {
     const template = document.getElementById(`project-detail-${card.dataset.project}`) as HTMLTemplateElement | null;
@@ -55,6 +58,9 @@ export function initProjectDialog(): void {
     dialog!.classList.add('is-mounted');
     dialog!.setAttribute('aria-hidden', 'false');
     body!.scrollTop = 0;
+
+    stopCarousel?.();
+    stopCarousel = setupProjectCarousel(body!);
 
     const to = box!.getBoundingClientRect();
     body!.style.width = `${to.width}px`; // evita que el texto se reacomode mientras crece
@@ -125,6 +131,8 @@ export function initProjectDialog(): void {
       setInert(false);
       current = null;
       busy = false;
+      stopCarousel?.();
+      stopCarousel = null;
 
       // Solo devolvemos el foco si se abrió con teclado (así el hover no queda "pegado").
       const trigger = card.querySelector<HTMLElement>('.project-card__open');
