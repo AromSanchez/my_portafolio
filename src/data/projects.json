@@ -136,7 +136,7 @@
     "detail": {
       "eyebrow": "Tienda online de productos de barbería · Proyecto colaborativo · 2025",
       "title": "BarberShop · E-commerce de productos de barbería profesional",
-      "role": "Mi rol: ingeniería de requerimientos (modelado del negocio, casos de uso y diagramas UML) en un equipo de tres integrantes.",
+      "role": "Mi rol: backend (Laravel 12 · MySQL) y frontend (React + Inertia.js), además de la ingeniería de requerimientos, en un equipo de tres integrantes.",
       "summary": "BarberShop es una tienda en línea especializada en productos de barbería de alta calidad. Ofrece catálogo con búsqueda y filtros, carrito, pago en línea, seguimiento de pedidos, gestión de devoluciones, panel de administración y un chatbot con IA para atención al cliente. El proyecto se desarrolló en equipo de tres integrantes, desde el modelado del negocio y la ingeniería de requerimientos hasta el diseño de la arquitectura y de las interfaces.",
       "impact": [
         "Una sola plataforma cubre todo el ciclo de venta: catálogo, carrito, pago, envío, devoluciones y reseñas.",
