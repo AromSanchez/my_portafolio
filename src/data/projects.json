@@ -6,7 +6,10 @@
     "tags": ["Node.js", "Express", "PostgreSQL", "React"],
     "cover": "/projects/trabajaya/cover.png",
     "coverAlt": "Panel de administración de TrabajaYa",
-    "links": { "code": "https://github.com/AromSanchez/trabajaya-admin" },
+    "links": {
+      "demo": "https://trabajaya-admin.vercel.app/login",
+      "code": "https://github.com/AromSanchez/trabajaya-admin"
+    },
     "detail": {
       "eyebrow": "Marketplace de servicios para el hogar · Proyecto colaborativo · 2026",
       "title": "TrabajaYa · Plataforma de técnicos verificados",
