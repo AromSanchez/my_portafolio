@@ -227,8 +227,8 @@
     "title": "Inventario de equipos topográficos",
     "summary": "Sistema que digitaliza el inventario de equipos topográficos de TECSUP: equipos y subequipos, estados, historial, reportes PDF/Excel y control de acceso.",
     "tags": ["React", "Django", "PostgreSQL"],
-    "cover": "/projects/inventario-tecsup/equipos-grupo.jpg",
-    "coverAlt": "Detalle de un grupo de equipos con sus subequipos y estados",
+    "cover": "/projects/inventario-tecsup/login.jpg",
+    "coverAlt": "Pantalla de inicio de sesión del sistema de inventario de TECSUP",
     "private": true,
     "privateNote": "Proyecto privado: el código y la demo no son públicos",
     "detail": {
@@ -284,14 +284,14 @@
         "note": "Arquitectura cliente-servidor y modular: la app web en React consume una API REST en Django; cada app del backend cubre un proceso del inventario (usuarios, inventario y auditoría) y las reglas de negocio viven en el servidor."
       },
       "gallery": [
+        { "src": "/projects/inventario-tecsup/login.jpg", "alt": "Inicio de sesión con correo o Google" },
         { "src": "/projects/inventario-tecsup/equipos-grupo.jpg", "alt": "Detalle de un grupo de equipos con sus subequipos y estados" },
         { "src": "/projects/inventario-tecsup/equipos-lista.jpg", "alt": "Listado de equipos y subequipos con filtros y vigencia" },
         { "src": "/projects/inventario-tecsup/reportes.jpg", "alt": "Reportes con filtros y exportación a Excel y PDF" },
         { "src": "/projects/inventario-tecsup/codigos-barras.jpg", "alt": "Etiquetas con códigos de barras generadas por equipo" },
         { "src": "/projects/inventario-tecsup/admin-usuarios.jpg", "alt": "Gestión de usuarios, roles y solicitudes de administrador" },
         { "src": "/projects/inventario-tecsup/proveedor-agregar.jpg", "alt": "Formulario para registrar un proveedor" },
-        { "src": "/projects/inventario-tecsup/proveedor-detalle.jpg", "alt": "Detalle de un proveedor con sus datos de contacto" },
-        { "src": "/projects/inventario-tecsup/login.jpg", "alt": "Inicio de sesión con correo o Google" }
+        { "src": "/projects/inventario-tecsup/proveedor-detalle.jpg", "alt": "Detalle de un proveedor con sus datos de contacto" }
       ],
       "sections": [
         {
