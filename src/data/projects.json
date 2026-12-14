@@ -128,25 +128,27 @@
   {
     "id": "barbershop",
     "title": "E-commerce BarberShop",
-    "summary": "Tienda online de productos de barbería con acceso con Google, carrito, pago con Stripe, chat de soporte con IA y un panel administrativo para productos, proveedores, pedidos y devoluciones.",
+    "summary": "Tienda online de productos de barbería con catálogo, carrito, pago con Stripe, seguimiento de pedidos, devoluciones, panel de administración y chatbot con IA.",
     "tags": ["Laravel", "React", "MySQL"],
     "cover": "/projects/barbershop/home.png",
     "coverAlt": "Página de inicio de la tienda BarberShop",
     "links": { "code": "https://github.com/FRANK17d/E-commerce-Barberia" },
     "detail": {
-      "eyebrow": "Proyecto académico · Desarrollo de Aplicaciones en Internet · 2025-1",
-      "title": "Ecommerce BarberShop",
-      "summary": "Tienda online de productos de barbería construida con Laravel 12, React e Inertia.js. Cubre el flujo completo de compra —catálogo, carrito, direcciones, checkout y seguimiento de pedidos— y suma un panel administrativo para gestionar productos, inventario, proveedores, devoluciones y métricas del negocio.",
+      "eyebrow": "Tienda online de productos de barbería · Proyecto colaborativo · 2025",
+      "title": "BarberShop · E-commerce de productos de barbería profesional",
+      "role": "Mi rol: ingeniería de requerimientos (modelado del negocio, casos de uso y diagramas UML) en un equipo de tres integrantes.",
+      "summary": "BarberShop es una tienda en línea especializada en productos de barbería de alta calidad. Ofrece catálogo con búsqueda y filtros, carrito, pago en línea, seguimiento de pedidos, gestión de devoluciones, panel de administración y un chatbot con IA para atención al cliente. El proyecto se desarrolló en equipo de tres integrantes, desde el modelado del negocio y la ingeniería de requerimientos hasta el diseño de la arquitectura y de las interfaces.",
       "impact": [
-        "El cliente completa todo el flujo de compra en línea: catálogo con filtros, carrito, direcciones, pago con Stripe y seguimiento del pedido por estados.",
-        "El negocio administra productos, stock, proveedores, pedidos y devoluciones desde un panel unificado con métricas de ventas y citas.",
-        "El soporte se resolvió con un asistente virtual conectado a Gemini, disponible dentro de la tienda para resolver dudas frecuentes.",
-        "La autenticación combina registro propio con Google OAuth y recuperación de contraseña por correo, sin fricción para el usuario."
+        "Una sola plataforma cubre todo el ciclo de venta: catálogo, carrito, pago, envío, devoluciones y reseñas.",
+        "El inventario se actualiza automáticamente con cada venta y genera una alerta por correo al encargado de compras cuando baja a 10 unidades.",
+        "El cliente sigue su pedido por estados (procesando, enviado, entregado) y recibe notificaciones por correo en cada cambio.",
+        "Un chatbot con IA (Gemini) resuelve consultas frecuentes y problemas básicos de compra, como errores de pago o dudas del carrito.",
+        "El administrador gestiona productos, proveedores, promociones, devoluciones e informes de ventas desde un único panel."
       ],
       "deployment": {
         "image": "/projects/barbershop/diagrama-despliegue.png",
         "alt": "Diagrama de despliegue de BarberShop: cliente React + Inertia, servidor Laravel, MySQL e integraciones externas",
-        "caption": "El navegador ejecuta la interfaz en React con Inertia.js y consume el servidor Laravel 12, que concentra el e-commerce, el panel administrativo, los pedidos y las imágenes. MySQL solo es accesible desde el servidor web; Stripe, Gemini, Gmail y Google OAuth se integran por HTTPS."
+        "caption": "El navegador ejecuta la interfaz en React con Inertia.js y consume el servidor Laravel 12, que concentra el e-commerce, el panel administrativo, la gestión de pedidos y productos, la carga de imágenes y las integraciones con APIs externas. MySQL solo es accesible desde el servidor web; Stripe, Gemini, Gmail y Google OAuth se integran por HTTPS."
       },
       "gallery": [
         { "src": "/projects/barbershop/home.png", "alt": "Inicio de la tienda: hero, productos destacados y categorías" },
@@ -169,35 +171,55 @@
       ],
       "sections": [
         {
-          "heading": "Tienda online",
+          "heading": "Funcionalidades · Cliente",
           "items": [
-            "Catálogo con categorías, filtros por precio y marca, ofertas y reseñas de productos.",
-            "Carrito persistente con cantidades, resumen del pedido y códigos de descuento.",
-            "Checkout por pasos: dirección de envío, método de pago y confirmación, con el cobro procesado por Stripe.",
-            "Seguimiento del pedido con línea de tiempo de estados: procesando, empacado, enviado, en ruta y entregado.",
-            "Chat de soporte con un asistente virtual apoyado en la API de Gemini."
+            "Registro e inicio de sesión con correo y contraseña, o con Google.",
+            "Catálogo con búsqueda por nombre y filtros por categoría, precio, marca y disponibilidad.",
+            "Carrito: agregar, modificar cantidades y eliminar productos antes de pagar.",
+            "Checkout con dirección de envío, método de pago y confirmación del pedido.",
+            "Seguimiento del estado del pedido, reseñas con calificación y fotos, y solicitud de devoluciones.",
+            "Chatbot de ayuda y sección de ofertas especiales."
           ]
         },
         {
-          "heading": "Panel administrativo",
+          "heading": "Funcionalidades · Administrador",
           "items": [
-            "Dashboard con ventas totales, clientes nuevos, citas y pedidos pendientes, además de los productos más vendidos.",
-            "Gestión de productos e inventario: alta, edición, stock y estado.",
-            "Gestión de proveedores con datos de contacto, productos suministrados y valoraciones.",
-            "Gestión de devoluciones con estados y detalle de cada solicitud, con acciones para aprobar, rechazar o pedir más información."
+            "Gestión de productos y stock (alta, edición, baja con confirmación).",
+            "Gestión de proveedores y pedidos al por mayor.",
+            "Gestión de devoluciones y reembolsos, con solicitud de más información o fotos al cliente.",
+            "Gestión de promociones y descuentos.",
+            "Dashboard con informes de ventas y productos más vendidos."
           ]
         },
         {
-          "heading": "Integraciones y seguridad",
+          "heading": "Funcionalidades · Repartidor",
           "items": [
-            "Autenticación con registro propio y Google OAuth, además de recuperación de contraseña por correo.",
-            "Pagos con Stripe y carga de imágenes de productos desde el servidor.",
-            "Usuarios, pedidos y datos sensibles viven en MySQL, accesible únicamente desde el servidor web.",
-            "Roles diferenciados entre cliente y administrador para proteger el panel de gestión."
+            "Panel de entregas, registro de entrega o rechazo con motivo."
+          ]
+        },
+        {
+          "heading": "Ingeniería de requerimientos",
+          "items": [
+            "Modelado del negocio: 9 actores y 10 casos de uso (catálogo, inventario, clientes, compra, pagos, envíos, atención al cliente, promociones, proveedores y métricas).",
+            "12 requerimientos funcionales y 10 no funcionales, más 15 casos de uso del sistema especificados con precondiciones, flujo principal, flujos alternativos y postcondiciones.",
+            "Diagramas UML: casos de uso, clases, actividades, estados, componentes y despliegue.",
+            "Reglas del negocio: mayoría de edad para productos cortantes, inventario nunca negativo, publicación solo con fotos y descripción completa, precio final = base + impuestos − descuentos, y revisión de calidad tras 3 quejas mensuales."
+          ]
+        },
+        {
+          "heading": "Requerimientos no funcionales",
+          "items": [
+            "Diseño responsive para móvil, tablet y computadora.",
+            "Tiempo de carga promedio menor a 3 segundos.",
+            "Soporte para al menos 3,000 usuarios navegando al mismo tiempo.",
+            "HTTPS y contraseñas cifradas.",
+            "Boletas y facturas electrónicas con IGV.",
+            "Disponibilidad 24/7 y respaldo automático diario de la base de datos.",
+            "Atención a consultas y reclamos en un máximo de 24 horas."
           ]
         }
       ],
-      "tags": ["Laravel", "React", "Inertia.js", "MySQL", "Stripe", "Google OAuth", "Gemini"]
+      "tags": ["Laravel 12", "PHP", "MySQL", "React", "Inertia.js", "Stripe", "Gemini API", "Google OAuth", "Gmail API", "UML", "draw.io"]
     }
   },
   {
