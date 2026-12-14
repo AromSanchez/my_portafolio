@@ -31,13 +31,6 @@
     ]
   },
   {
-    "group": "DevOps y nube",
-    "items": [
-      { "name": "Docker", "sub": "Contenedores", "logo": "docker" },
-      { "name": "Azure", "sub": "Nube", "logo": "cloud" }
-    ]
-  },
-  {
     "group": "Metodologías",
     "items": [
       { "name": "Scrum", "sub": "Sprints e iteraciones", "logo": "cycle" },
