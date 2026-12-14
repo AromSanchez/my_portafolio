@@ -22,8 +22,15 @@ const { links, private: isPrivate } = project;
   ) : (
     (links?.demo || links?.code) && (
       <div class="links">
-        {links.demo && <a href={links.demo}>{site.ui.demo}</a>}
-        {links.code && <a href={links.code}>{site.ui.code}</a>}
+        {links.demo && <a href={links.demo} target="_blank" rel="noopener">{site.ui.demo}</a>}
+        {
+          links.code && (
+            <a href={links.code} target="_blank" rel="noopener">
+              <Icon name="github" />
+              {site.ui.code}
+            </a>
+          )
+        }
       </div>
     )
   )

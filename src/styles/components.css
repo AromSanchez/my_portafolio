@@ -67,11 +67,21 @@
 }
 .links a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding-bottom: 3px;
   color: var(--accent);
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
   transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.links a svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+  stroke: none;
 }
 .links a::after {
   content: '';

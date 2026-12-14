@@ -6,8 +6,7 @@
     "tags": ["Node.js", "Express", "PostgreSQL", "React"],
     "cover": "/projects/trabajaya/cover.png",
     "coverAlt": "Panel de administración de TrabajaYa",
-    "private": true,
-    "privateNote": "Producto en desarrollo: el código y la demo no son públicos",
+    "links": { "code": "https://github.com/AromSanchez/trabajaya-admin" },
     "detail": {
       "eyebrow": "Marketplace de servicios para el hogar · Proyecto colaborativo · 2026",
       "title": "TrabajaYa · Plataforma de técnicos verificados",
@@ -106,7 +105,6 @@
     "title": "Gestión para restaurante",
     "summary": "Sistema que digitaliza ventas, menú, mesas y consumos, con un módulo de pensionistas con códigos QR e historial de saldos.",
     "tags": ["Next.js", "NestJS", "PostgreSQL"],
-    "links": { "demo": "#", "code": "#" },
     "detail": {
       "eyebrow": "Proyecto académico · Desarrollo de Aplicaciones Web Avanzado · 2026-1",
       "title": "Sistema de Gestión para Restaurante Shadam",
@@ -130,27 +128,76 @@
   {
     "id": "barbershop",
     "title": "E-commerce BarberShop",
-    "summary": "Tienda online con inicio de sesión con Google, carrito, pasarela de pagos y panel para administrar productos, usuarios y pedidos.",
+    "summary": "Tienda online de productos de barbería con acceso con Google, carrito, pago con Stripe, chat de soporte con IA y un panel administrativo para productos, proveedores, pedidos y devoluciones.",
     "tags": ["Laravel", "React", "MySQL"],
-    "links": { "demo": "#", "code": "#" },
+    "cover": "/projects/barbershop/home.png",
+    "coverAlt": "Página de inicio de la tienda BarberShop",
+    "links": { "code": "https://github.com/FRANK17d/E-commerce-Barberia" },
     "detail": {
       "eyebrow": "Proyecto académico · Desarrollo de Aplicaciones en Internet · 2025-1",
       "title": "Ecommerce BarberShop",
-      "summary": "Aplicación web de e-commerce para la venta de productos de barbería, con gestión de productos, pedidos y soporte al cliente.",
+      "summary": "Tienda online de productos de barbería construida con Laravel 12, React e Inertia.js. Cubre el flujo completo de compra —catálogo, carrito, direcciones, checkout y seguimiento de pedidos— y suma un panel administrativo para gestionar productos, inventario, proveedores, devoluciones y métricas del negocio.",
       "impact": [
-        "El cliente completa todo el flujo de compra en línea: registro o acceso con Google, carrito y pago.",
-        "Los pedidos se gestionan de forma centralizada, con soporte al cliente dentro de la misma plataforma.",
-        "El negocio administra productos, usuarios y pedidos desde un solo panel."
+        "El cliente completa todo el flujo de compra en línea: catálogo con filtros, carrito, direcciones, pago con Stripe y seguimiento del pedido por estados.",
+        "El negocio administra productos, stock, proveedores, pedidos y devoluciones desde un panel unificado con métricas de ventas y citas.",
+        "El soporte se resolvió con un asistente virtual conectado a Gemini, disponible dentro de la tienda para resolver dudas frecuentes.",
+        "La autenticación combina registro propio con Google OAuth y recuperación de contraseña por correo, sin fricción para el usuario."
       ],
-      "architecture": {
-        "nodes": [
-          { "label": "Interfaz", "name": "React" },
-          { "label": "Backend", "name": "Laravel" },
-          { "label": "Datos", "name": "MySQL" }
-        ],
-        "note": "Integraciones: Google OAuth 2.0 para el acceso y pasarela de pagos para el cobro."
+      "deployment": {
+        "image": "/projects/barbershop/diagrama-despliegue.png",
+        "alt": "Diagrama de despliegue de BarberShop: cliente React + Inertia, servidor Laravel, MySQL e integraciones externas",
+        "caption": "El navegador ejecuta la interfaz en React con Inertia.js y consume el servidor Laravel 12, que concentra el e-commerce, el panel administrativo, los pedidos y las imágenes. MySQL solo es accesible desde el servidor web; Stripe, Gemini, Gmail y Google OAuth se integran por HTTPS."
       },
-      "tags": ["Laravel", "MySQL", "React"]
+      "gallery": [
+        { "src": "/projects/barbershop/home.png", "alt": "Inicio de la tienda: hero, productos destacados y categorías" },
+        { "src": "/projects/barbershop/productos.png", "alt": "Catálogo con filtros por categoría, precio y marca" },
+        { "src": "/projects/barbershop/ofertas.png", "alt": "Página de ofertas especiales" },
+        { "src": "/projects/barbershop/carrito.png", "alt": "Carrito de compras con cantidades y resumen del pedido" },
+        { "src": "/projects/barbershop/checkout.png", "alt": "Finalizar compra: datos de envío y resumen del pedido" },
+        { "src": "/projects/barbershop/direccion-envio.png", "alt": "Selección de dirección de envío por pasos" },
+        { "src": "/projects/barbershop/estado-pedidos.png", "alt": "Estado y seguimiento de pedidos con línea de tiempo" },
+        { "src": "/projects/barbershop/resenas.png", "alt": "Reseñas y valoraciones de productos" },
+        { "src": "/projects/barbershop/chatbot.png", "alt": "Asistente virtual de soporte conectado a Gemini" },
+        { "src": "/projects/barbershop/login.png", "alt": "Inicio de sesión con correo o Google" },
+        { "src": "/projects/barbershop/registro.png", "alt": "Registro de cuenta con correo o Google" },
+        { "src": "/projects/barbershop/admin-dashboard.png", "alt": "Panel administrativo: métricas de ventas, citas y productos más vendidos" },
+        { "src": "/projects/barbershop/admin-productos.png", "alt": "Administración de productos e inventario" },
+        { "src": "/projects/barbershop/admin-proveedores.png", "alt": "Gestión de proveedores con productos y valoraciones" },
+        { "src": "/projects/barbershop/admin-proveedor-nuevo.png", "alt": "Formulario para registrar un nuevo proveedor" },
+        { "src": "/projects/barbershop/admin-devoluciones.png", "alt": "Gestión de devoluciones con estados y solicitudes" },
+        { "src": "/projects/barbershop/admin-devolucion-detalle.png", "alt": "Detalle de una devolución con acciones de aprobación o rechazo" }
+      ],
+      "sections": [
+        {
+          "heading": "Tienda online",
+          "items": [
+            "Catálogo con categorías, filtros por precio y marca, ofertas y reseñas de productos.",
+            "Carrito persistente con cantidades, resumen del pedido y códigos de descuento.",
+            "Checkout por pasos: dirección de envío, método de pago y confirmación, con el cobro procesado por Stripe.",
+            "Seguimiento del pedido con línea de tiempo de estados: procesando, empacado, enviado, en ruta y entregado.",
+            "Chat de soporte con un asistente virtual apoyado en la API de Gemini."
+          ]
+        },
+        {
+          "heading": "Panel administrativo",
+          "items": [
+            "Dashboard con ventas totales, clientes nuevos, citas y pedidos pendientes, además de los productos más vendidos.",
+            "Gestión de productos e inventario: alta, edición, stock y estado.",
+            "Gestión de proveedores con datos de contacto, productos suministrados y valoraciones.",
+            "Gestión de devoluciones con estados y detalle de cada solicitud, con acciones para aprobar, rechazar o pedir más información."
+          ]
+        },
+        {
+          "heading": "Integraciones y seguridad",
+          "items": [
+            "Autenticación con registro propio y Google OAuth, además de recuperación de contraseña por correo.",
+            "Pagos con Stripe y carga de imágenes de productos desde el servidor.",
+            "Usuarios, pedidos y datos sensibles viven en MySQL, accesible únicamente desde el servidor web.",
+            "Roles diferenciados entre cliente y administrador para proteger el panel de gestión."
+          ]
+        }
+      ],
+      "tags": ["Laravel", "React", "Inertia.js", "MySQL", "Stripe", "Google OAuth", "Gemini"]
     }
   },
   {

@@ -21,7 +21,7 @@
     "buttons": [
       { "label": "Contáctame", "href": "#contacto", "primary": true },
       { "label": "Descargar CV", "href": "#" },
-      { "label": "GitHub", "href": "#" },
+      { "label": "GitHub", "href": "https://github.com/AromSanchez", "external": true },
       { "label": "LinkedIn", "href": "https://www.linkedin.com/in/aromsanchez", "external": true }
     ],
     "code": {
@@ -67,7 +67,7 @@
     "email": "arom.sanchez@tecsup.edu.pe",
     "buttons": [
       { "label": "LinkedIn", "href": "https://www.linkedin.com/in/aromsanchez", "external": true },
-      { "label": "GitHub", "href": "#" }
+      { "label": "GitHub", "href": "https://github.com/AromSanchez", "external": true }
     ]
   },
   "ui": {
@@ -75,9 +75,10 @@
     "close": "Cerrar",
     "impact": "Impacto",
     "architecture": "Arquitectura",
+    "deployment": "Despliegue",
     "technologies": "Tecnologías",
     "demo": "Demo",
-    "code": "Código",
+    "code": "GitHub",
     "privateProject": "Proyecto privado",
     "toggleTheme": "Cambiar entre modo claro y oscuro",
     "showMore": "Ver más",

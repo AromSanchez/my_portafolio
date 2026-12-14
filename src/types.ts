@@ -52,6 +52,7 @@ export interface Site {
     close: string;
     impact: string;
     architecture: string;
+    deployment: string;
     technologies: string;
     demo: string;
     code: string;
@@ -90,6 +91,13 @@ export interface ProjectSection {
   items: string[];
 }
 
+/** Diagrama de despliegue mostrado como imagen ampliable dentro del detalle. */
+export interface ProjectDeployment {
+  image: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface ProjectDetail {
   eyebrow: string;
   title: string;
@@ -97,13 +105,15 @@ export interface ProjectDetail {
   /** Rol desempeñado dentro de un proyecto colaborativo. */
   role?: string;
   impact: string[];
-  architecture: {
+  architecture?: {
     /** Esquema lineal simple (Interfaz → API → Datos). */
     nodes?: ArchitectureNode[];
     /** Diagrama por capas, para arquitecturas más ricas. */
     groups?: DiagramGroup[];
     note?: string;
   };
+  /** Diagrama de despliegue (alternativa al esquema de arquitectura). */
+  deployment?: ProjectDeployment;
   /** Capturas para el carrusel del detalle. */
   gallery?: ProjectGalleryImage[];
   /** Bloques adicionales de detalle. */
