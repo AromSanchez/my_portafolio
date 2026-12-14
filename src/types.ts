@@ -89,6 +89,8 @@ export interface ProjectGalleryImage {
 export interface ProjectSection {
   heading: string;
   items: string[];
+  /** Imagen ampliable dentro de la sección (p. ej. un diagrama de Ishikawa). */
+  figure?: ProjectDeployment;
 }
 
 /** Diagrama de despliegue mostrado como imagen ampliable dentro del detalle. */

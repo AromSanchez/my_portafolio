@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import type { ProjectDeployment } from '../types';
+
+interface Props {
+  figure: ProjectDeployment;
+}
+
+const { figure } = Astro.props;
+---
+
+<figure class="deployment">
+  <button class="deployment__zoom" type="button" data-figure-zoom aria-label={`Ampliar ${figure.alt}`}>
+    <img src={figure.image} alt={figure.alt} loading="lazy" />
+    <span class="deployment__zoom-badge" aria-hidden="true">
+      <Icon name="zoom-in" />
+      Ampliar
+    </span>
+  </button>
+  {figure.caption && <figcaption>{figure.caption}</figcaption>}
+</figure>

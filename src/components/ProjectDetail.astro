@@ -1,7 +1,7 @@
 ---
 import { site } from '../lib/content';
 import Tags from './Tags.astro';
-import Icon from './Icon.astro';
+import ProjectFigure from './ProjectFigure.astro';
 import ProjectLinks from './ProjectLinks.astro';
 import ProjectGallery from './ProjectGallery.astro';
 import ArchitectureDiagram from './ArchitectureDiagram.astro';
@@ -60,21 +60,7 @@ const hasGroupedDiagram = groups && groups.length > 0;
     detail.deployment && (
       <>
         <div class="project-detail__heading">{site.ui.deployment}</div>
-        <figure class="deployment">
-          <button
-            class="deployment__zoom"
-            type="button"
-            data-deployment-zoom
-            aria-label={`Ampliar ${detail.deployment.alt}`}
-          >
-            <img src={detail.deployment.image} alt={detail.deployment.alt} loading="lazy" />
-            <span class="deployment__zoom-badge" aria-hidden="true">
-              <Icon name="zoom-in" />
-              Ampliar
-            </span>
-          </button>
-          {detail.deployment.caption && <figcaption>{detail.deployment.caption}</figcaption>}
-        </figure>
+        <ProjectFigure figure={detail.deployment} />
       </>
     )
   }
@@ -86,6 +72,7 @@ const hasGroupedDiagram = groups && groups.length > 0;
         <ul class="project-detail__list">
           {section.items.map((item) => <li>{item}</li>)}
         </ul>
+        {section.figure && <ProjectFigure figure={section.figure} />}
       </>
     ))
   }

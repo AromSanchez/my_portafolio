@@ -224,29 +224,121 @@
   },
   {
     "id": "inventario-tecsup",
-    "title": "Control de inventarios",
-    "summary": "Digitalización del inventario de TECSUP con roles, permisos y reportes automáticos en PDF y Excel, reduciendo tiempos de gestión.",
+    "title": "Inventario de equipos topográficos",
+    "summary": "Sistema que digitaliza el inventario de equipos topográficos de TECSUP: equipos y subequipos, estados, historial, reportes PDF/Excel y control de acceso.",
     "tags": ["React", "Django", "PostgreSQL"],
+    "cover": "/projects/inventario-tecsup/equipos-grupo.jpg",
+    "coverAlt": "Detalle de un grupo de equipos con sus subequipos y estados",
     "private": true,
     "privateNote": "Proyecto privado: el código y la demo no son públicos",
     "detail": {
-      "eyebrow": "Prácticas profesionales · TECSUP · Ene – Mar 2026",
-      "title": "Control de inventarios",
-      "summary": "Digitalización y automatización del control de inventarios de la institución, optimizando el flujo operativo y reduciendo los tiempos de gestión.",
+      "eyebrow": "Sistema de inventario · Pasantía en TECSUP · Ene – Mar 2026",
+      "title": "Aplicativo web para inventariado de equipos topográficos y de geomática",
+      "role": "Mi rol: backend y diseño de la base de datos, en un equipo de dos pasantes.",
+      "summary": "El área de topografía y geomática de TECSUP llevaba el inventario de sus equipos en hojas de Excel, sin campos estandarizados, validaciones ni separación entre equipos y subequipos. Desarrollé, junto con otro pasante, una aplicación web con base de datos relacional que centraliza el inventario, controla el estado de cada equipo y genera reportes en PDF y Excel de forma automática.",
       "impact": [
-        "Reduje los tiempos de gestión del inventario al reemplazar el control manual por un sistema digital.",
-        "Protegí la información con roles y permisos: cada usuario accede solo a lo que le corresponde.",
-        "Eliminé la elaboración manual de reportes: se generan automáticamente en PDF y Excel."
+        "Tiempo de registro de un equipo: de 8 min a 3 min (−62.5 %).",
+        "Registros con inconsistencias: de ~15 % a 3 % (−80 %).",
+        "Tiempo de generación de reportes: de ~1 h manual a menos de 30 s (−99 %).",
+        "Un solo sistema centraliza el inventario y reemplaza los archivos de Excel dispersos.",
+        "Cada equipo y subequipo se controla de forma individual, con su estado y su historial.",
+        "Los reportes consolidados en PDF y Excel se generan en segundos, listos para la supervisión y la toma de decisiones."
       ],
       "architecture": {
-        "nodes": [
-          { "label": "Interfaz", "name": "React.js" },
-          { "label": "Backend", "name": "Django" },
-          { "label": "Datos", "name": "PostgreSQL" }
+        "groups": [
+          {
+            "label": "Clientes",
+            "items": [
+              { "name": "App web React", "sub": "Equipos, reportes y administración" }
+            ]
+          },
+          {
+            "label": "API y autenticación",
+            "items": [
+              { "name": "API REST", "sub": "Django 6 · DRF" },
+              { "name": "JWT", "sub": "SimpleJWT + blacklist" },
+              { "name": "Google OAuth", "sub": "Inicio de sesión" },
+              { "name": "CORS", "sub": "Origen Vercel" }
+            ]
+          },
+          {
+            "label": "Dominio (apps)",
+            "items": [
+              { "name": "Usuarios y roles", "sub": "Aprobación y permisos" },
+              { "name": "Inventario", "sub": "Equipos y subequipos" },
+              { "name": "Proveedores y marcas", "sub": "Catálogos" },
+              { "name": "Bajas y vigencia", "sub": "Vida útil e historial" },
+              { "name": "Reportes", "sub": "PDF y Excel" },
+              { "name": "Auditoría", "sub": "Historial de acciones" }
+            ]
+          },
+          {
+            "label": "Datos y servicios",
+            "items": [
+              { "name": "PostgreSQL", "sub": "Integridad y trazabilidad" },
+              { "name": "Almacenamiento", "sub": "Imágenes de equipos" },
+              { "name": "Códigos de barras", "sub": "Etiquetas por equipo" }
+            ]
+          }
         ],
-        "note": "El backend concentra la autenticación, los roles y permisos, y la generación de reportes en PDF y Excel."
+        "note": "Arquitectura cliente-servidor y modular: la app web en React consume una API REST en Django; cada app del backend cubre un proceso del inventario (usuarios, inventario y auditoría) y las reglas de negocio viven en el servidor."
       },
-      "tags": ["React.js", "Django", "PostgreSQL"]
+      "gallery": [
+        { "src": "/projects/inventario-tecsup/equipos-grupo.jpg", "alt": "Detalle de un grupo de equipos con sus subequipos y estados" },
+        { "src": "/projects/inventario-tecsup/equipos-lista.jpg", "alt": "Listado de equipos y subequipos con filtros y vigencia" },
+        { "src": "/projects/inventario-tecsup/reportes.jpg", "alt": "Reportes con filtros y exportación a Excel y PDF" },
+        { "src": "/projects/inventario-tecsup/codigos-barras.jpg", "alt": "Etiquetas con códigos de barras generadas por equipo" },
+        { "src": "/projects/inventario-tecsup/admin-usuarios.jpg", "alt": "Gestión de usuarios, roles y solicitudes de administrador" },
+        { "src": "/projects/inventario-tecsup/proveedor-agregar.jpg", "alt": "Formulario para registrar un proveedor" },
+        { "src": "/projects/inventario-tecsup/proveedor-detalle.jpg", "alt": "Detalle de un proveedor con sus datos de contacto" },
+        { "src": "/projects/inventario-tecsup/login.jpg", "alt": "Inicio de sesión con correo o Google" }
+      ],
+      "sections": [
+        {
+          "heading": "Problemática",
+          "items": [
+            "Campos sin estandarizar, sin validaciones y con datos duplicados.",
+            "Sin separación entre equipos y subequipos.",
+            "Sin control individual del estado (operativo, en mantenimiento, dañado) ni trazabilidad histórica.",
+            "Información dispersa, sin una base de datos que garantice integridad y consistencia.",
+            "Reportes consolidados armados a mano."
+          ],
+          "figure": {
+            "image": "/projects/inventario-tecsup/diagrama-ishikawa.png",
+            "alt": "Diagrama de Ishikawa sobre la deficiente gestión del inventario de equipos topográficos",
+            "caption": "Análisis de causas: la falta de una base de datos centralizada y de un flujo estandarizado explica los registros duplicados, la información incompleta y la ausencia de control individual por equipo."
+          }
+        },
+        {
+          "heading": "Módulos",
+          "items": [
+            "Equipos y subequipos: registro con campos estandarizados y relación equipo → subequipos, sin duplicidad.",
+            "Control de estado y disponibilidad: operativo, en mantenimiento, prestado o inactivo, con consulta en tiempo real.",
+            "Historial: registro de cambios de estado y de mantenimiento por equipo.",
+            "Reportes: generación automática en PDF y Excel.",
+            "Seguridad: inicio de sesión, autenticación y control de acceso por roles y permisos."
+          ]
+        },
+        {
+          "heading": "Ingeniería de la solución",
+          "items": [
+            "Levantamiento: entrevistas al personal responsable y revisión de los archivos de Excel existentes.",
+            "Análisis de causas: diagrama de Ishikawa y matriz probabilidad–impacto. Causa principal: ausencia de una base de datos centralizada (riesgo 25 de 25).",
+            "Selección de la solución: matriz de decisión entre cuatro alternativas. La aplicación web obtuvo 21 puntos, frente a 18 de la base de datos local y 16 del Excel mejorado y con macros.",
+            "Ciclo de desarrollo: requerimientos, modelado de base de datos, diseño de interfaz, desarrollo, módulo de reportes, pruebas, validación con el usuario, capacitación y despliegue, planificado con diagrama de Gantt.",
+            "Riesgos considerados: resistencia al cambio, errores en la migración desde Excel, problemas de conectividad y falta de capacitación, mitigados con capacitación previa, pruebas y respaldo de la información."
+          ]
+        },
+        {
+          "heading": "Evolución prevista",
+          "items": [
+            "Módulo de mantenimiento preventivo.",
+            "Respaldos automáticos en la nube.",
+            "Versión móvil para registro en campo."
+          ]
+        }
+      ],
+      "tags": ["React", "Django", "Django REST Framework", "PostgreSQL", "Python", "JavaScript", "API REST", "JWT", "Google OAuth", "PDF y Excel", "UML"]
     }
   }
 ]

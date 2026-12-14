@@ -9,23 +9,24 @@ import { closeLightbox, openLightbox } from './image-lightbox';
 const AUTOPLAY_MS = 5200;
 
 export function setupProjectCarousel(root: HTMLElement): () => void {
-  // Diagrama de despliegue (independiente del carrusel): se abre en el visor con zoom.
-  const deploymentZoom = root.querySelector<HTMLButtonElement>('[data-deployment-zoom]');
-  const deploymentImg = deploymentZoom?.querySelector('img');
-  let stopDeployment = (): void => {};
-  if (deploymentZoom && deploymentImg) {
-    const image = { src: deploymentImg.getAttribute('src') ?? '', alt: deploymentImg.getAttribute('alt') ?? '' };
-    const onDeploymentZoom = (): void => openLightbox([image], 0);
-    deploymentZoom.addEventListener('click', onDeploymentZoom);
-    stopDeployment = () => {
-      deploymentZoom.removeEventListener('click', onDeploymentZoom);
+  // Diagramas e imágenes ampliables (independientes del carrusel).
+  const figureZooms = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-figure-zoom]'));
+  const figureCleanups = figureZooms.map((button) => {
+    const img = button.querySelector('img');
+    if (!img) return () => {};
+    const image = { src: img.getAttribute('src') ?? '', alt: img.getAttribute('alt') ?? '' };
+    const onZoom = (): void => openLightbox([image], 0);
+    button.addEventListener('click', onZoom);
+    return () => {
+      button.removeEventListener('click', onZoom);
       closeLightbox();
     };
-  }
+  });
+  const stopFigures = (): void => figureCleanups.forEach((cleanup) => cleanup());
 
   const carousel = root.querySelector<HTMLElement>('[data-carousel]');
   const track = carousel?.querySelector<HTMLElement>('[data-carousel-track]');
-  if (!carousel || !track) return stopDeployment;
+  if (!carousel || !track) return stopFigures;
 
   const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
   const prev = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
@@ -36,7 +37,7 @@ export function setupProjectCarousel(root: HTMLElement): () => void {
     const img = slide.querySelector('img');
     return { src: img?.getAttribute('src') ?? '', alt: img?.getAttribute('alt') ?? '' };
   });
-  if (slides.length < 2) return stopDeployment;
+  if (slides.length < 2) return stopFigures;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let timer: number | undefined;
@@ -125,7 +126,7 @@ export function setupProjectCarousel(root: HTMLElement): () => void {
 
   return () => {
     closeLightbox();
-    stopDeployment();
+    stopFigures();
     stop();
     track.removeEventListener('scroll', onScroll);
     prev?.removeEventListener('click', onPrev);
